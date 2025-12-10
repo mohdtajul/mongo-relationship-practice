@@ -40,21 +40,11 @@ const Customer = mongoose.model("Customer", customerSchema);
 //     console.log(res)
 // }
 
-const addCustomers = async()=>{
-    // let cust1 = new Customer({
-    //     name: 'rahul kumar',
-    // })
-
-    // let order1= await Order.findOne({item:'chips'})
-    // let order2= await Order.findOne({item:'chocolate'})
-    // cust1.orders.push(order1)
-    // cust1.orders.push(order2)
-
-    // let res= await cust1.save()
-    // console.log(res)
-    let result = await Customer.find({});
-    console.log(result)
+const findCustomers = async()=>{
+    
+    let result = await Customer.find({}).populate('orders');
+    console.log(result[0])
 }
 
-addCustomers()
+findCustomers()
 // addOrders();
