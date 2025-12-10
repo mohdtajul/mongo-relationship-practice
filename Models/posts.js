@@ -32,24 +32,27 @@ const User = mongoose.model('User',userSchema)
 const Post = mongoose.model('Post',postSchema)
 
 // adding data to both user & post document
-const addData = async()=>{
-    const user1 = new User({
-        username: 'rahul kumar',
-        email: 'rahul384@gmail.com',
-    })
+const getData = async()=>{
 
-    const post1 = new Post({
-        content: 'this is my first post on this platform so pls support me',
-        likes: 844,
-    })
+    const result = await Post.findOne({}).populate('user','username')
+    console.log(result)
+    // const user1 = new User({
+    //     username: 'rahul kumar',
+    //     email: 'rahul384@gmail.com',
+    // })
 
-    // post ke user key me user ko dal diya
-    post1.user = user1;
+    // const post1 = new Post({
+    //     content: 'this is my first post on this platform so pls support me',
+    //     likes: 844,
+    // })
 
-    // dono ko database me save kr diya 
-    await user1.save()
-    await post1.save()
+    // // post ke user key me user ko dal diya
+    // post1.user = user1;
+
+    // // dono ko database me save kr diya 
+    // await user1.save()
+    // await post1.save()
 }
 
 // function call
-addData()
+getData()
