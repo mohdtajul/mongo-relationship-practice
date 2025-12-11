@@ -40,11 +40,38 @@ const Customer = mongoose.model("Customer", customerSchema);
 //     console.log(res)
 // }
 
+
+
 const findCustomers = async()=>{
     
     let result = await Customer.find({}).populate('orders');
     console.log(result[0])
 }
 
-findCustomers()
+// adding new customer and order
+const addCust = async()=>{
+    const newCust = new Customer({
+        name: 'raju kumar',
+    })
+
+    const newOrder = new Order({
+        item: 'pizza',
+        price: 250
+    })
+
+    newCust.orders.push(newOrder);
+    newCust.save()
+    newOrder.save()
+
+    console.log('added user successfully')
+}
+
+// deleting customer 
+const delCust = async () =>{
+    let data = await Customer.findByIdAndDelete("693a9520c35cf29ec49f6d57")
+    console.log(data) 
+}
+//addCust()
+//findCustomers()
 // addOrders();
+delCust()
